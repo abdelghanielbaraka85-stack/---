@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Kalimat Maghribiya",
+    "slug": "kalimat-maghribiya",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.abdelghanielbaraka.kalimatmaghribiya",
+      "versionCode": 1
+    }
+  }
+}
