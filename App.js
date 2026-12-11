@@ -8,9 +8,12 @@ import {
   Alert,
   StatusBar,
   Modal,
+  ScrollView,
+  Dimensions,
 } from 'react-native';
 
-// ضع معرفات وحدات AdMob الخاصة بك هنا عند بناء نسخة الأندرويد النهائية
+const { width } = Dimensions.get('window');
+
 const ADMOB_CONFIG = {
   bannerId: 'ca-app-pub-3940256099942544/6300978111',
   rewardedId: 'ca-app-pub-3940256099942544/5224354917',
@@ -20,652 +23,776 @@ const ADMOB_CONFIG = {
 const LEVELS = [
   {
     id: 1,
-    art: 'pomegranate',
-    question:
-      '\u0644\u063a\u0632 \u0634\u0639\u0628\u064a \u0645\u063a\u0631\u0628\u064a: \u0642\u062f\u0648 \u0642\u062f \u0627\u0644\u0641\u0648\u0644 \u0648\u0639\u0646\u062f\u0648 \u0645\u064a\u0627\u062a \u0631\u0633\u0648\u0644\u061f',
-    answer: '\u0631\u0645\u0627\u0646\u0629',
+    art: 'pomegranate_lantern',
+    question: 'لغز شعبي مغربي:\nقدّو قد الفول، وعندو ميات رسول.. شنو هو؟',
+    answer: 'رمانة',
     tiles: [
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u062a', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u062e', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0629', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
+      { char: 'م', bg: '#216E58', border: '#134436' },
+      { char: 'ا', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ن', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ب', bg: '#216E58', border: '#134436' },
+      { char: 'ت', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ق', bg: '#216E58', border: '#134436' },
+      { char: 'ج', bg: '#216E58', border: '#134436' },
+      { char: 'خ', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ر', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ل', bg: '#216E58', border: '#134436' },
+      { char: 'ة', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'س', bg: '#216E58', border: '#134436' },
     ],
     reward: 50,
   },
   {
     id: 2,
     art: 'teapot',
-    question:
-      '\u0645\u062b\u0644 \u0645\u063a\u0631\u0628\u064a: \u0627\u0644\u0644\u064a \u0641\u0627\u062a \u0645\u0627\u062a \u0648\u0627\u0644\u0644\u064a \u062c\u0627\u064a...',
-    answer: '\u0645\u0643\u062a\u0648\u0628',
+    question: 'مثل مغربي:\nاللي فات مات واللي جاي...',
+    answer: 'مكتوب',
     tiles: [
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u062a', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u0647', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062f', bg: '#216E58', border: '#134436' },
+      { char: 'م', bg: '#216E58', border: '#134436' },
+      { char: 'ل', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ك', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'س', bg: '#216E58', border: '#134436' },
+      { char: 'ت', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ر', bg: '#216E58', border: '#134436' },
+      { char: 'ن', bg: '#216E58', border: '#134436' },
+      { char: 'و', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ب', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ي', bg: '#216E58', border: '#134436' },
+      { char: 'ه', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'د', bg: '#216E58', border: '#134436' },
     ],
     reward: 60,
   },
   {
     id: 3,
     art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0635\u0648\u0645\u0639\u0629 \u062a\u0627\u0631\u064a\u062e\u064a\u0629 \u0634\u0647\u064a\u0631\u0629 \u0641\u064a \u0627\u0644\u0631\u0628\u0627\u0637\u061f',
-    answer: '\u062d\u0633\u0627\u0646',
+    question: 'ثقافة مغربية:\nصومعة تاريخية شهيرة في الرباط؟',
+    answer: 'حسان',
     tiles: [
-      { char: '\u062d', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u062e', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0641', bg: '#216E58', border: '#134436' },
+      { char: 'ح', bg: '#216E58', border: '#134436' },
+      { char: 'م', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'س', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ب', bg: '#216E58', border: '#134436' },
+      { char: 'ا', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ق', bg: '#216E58', border: '#134436' },
+      { char: 'ن', bg: '#216E58', border: '#134436' },
+      { char: 'خ', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ر', bg: '#C64B32', border: '#8A2E1B' },
+      { char: 'ل', bg: '#216E58', border: '#134436' },
+      { char: 'و', bg: '#D49A3A', border: '#996B1E' },
+      { char: 'ف', bg: '#216E58', border: '#134436' },
     ],
     reward: 70,
   },
-  {
-    id: 4,
-    art: 'teapot',
-    question:
-      '\u0645\u062b\u0644 \u0645\u063a\u0631\u0628\u064a: \u0627\u0644\u0644\u064a \u0628\u063a\u0627 \u0627\u0644\u0639\u0633\u0644 \u064a\u0635\u0628\u0631 \u0644\u0642\u0631\u0635...',
-    answer: '\u0627\u0644\u0646\u062d\u0644',
-    tiles: [
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062d', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0642', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 80,
+];
+
+function MoroccanZelligeBorder() {
+  return (
+    <View style={styles.zelligeBorder}>
+      <View style={[styles.tileDot, { backgroundColor: '#1F6A55' }]} />
+      <View style={[styles.tileDot, { backgroundColor: '#D49A3A' }]} />
+      <View style={[styles.tileDot, { backgroundColor: '#C64B32' }]} />
+      <View style={[styles.tileDot, { backgroundColor: '#1F6A55' }]} />
+      <View style={[styles.tileDot, { backgroundColor: '#D49A3A' }]} />
+      <View style={[styles.tileDot, { backgroundColor: '#C64B32' }]} />
+    </View>
+  );
+}
+
+export default function App() {
+  const [levelIndex, setLevelIndex] = useState(0);
+  const [coins, setCoins] = useState(350);
+  const [hearts, setHearts] = useState(3);
+  const [selectedIndices, setSelectedIndices] = useState([]);
+
+  const [adModalVisible, setAdModalVisible] = useState(false);
+  const [adCountdown, setAdCountdown] = useState(5);
+  const [adTitle, setAdTitle] = useState('');
+  const [adUnitId, setAdUnitId] = useState('');
+  const [pendingAdAction, setPendingAdAction] = useState(null);
+
+  const currentLevel = LEVELS[levelIndex] || LEVELS[0];
+  const answerChars = currentLevel.answer.split('');
+
+  useEffect(() => {
+    if (!adModalVisible) return;
+    if (adCountdown <= 0) return;
+
+    const timer = setTimeout(() => {
+      setAdCountdown((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [adModalVisible, adCountdown]);
+
+  const startVideoAd = (title, unitId, actionType) => {
+    setAdTitle(title);
+    setAdUnitId(unitId);
+    setPendingAdAction(actionType);
+    setAdCountdown(5);
+    setAdModalVisible(true);
+  };
+
+  const handleFinishAd = () => {
+    setAdModalVisible(false);
+    if (pendingAdAction === 'earn_coins') {
+      setCoins((c) => c + 100);
+      Alert.alert('تمت مشاهدة الإعلان', 'ربحت 100 نقطة ذهبية لشراء الحروف');
+    } else if (pendingAdAction === 'skip_level') {
+      setSelectedIndices([]);
+      setLevelIndex((prev) => (prev + 1 < LEVELS.length ? prev + 1 : 0));
+    } else if (pendingAdAction === 'reveal_idea') {
+      const nextPos = selectedIndices.length;
+      if (nextPos < answerChars.length) {
+        const targetChar = answerChars[nextPos];
+        const matchingIndex = currentLevel.tiles.findIndex(
+          (item, idx) => item.char === targetChar && !selectedIndices.includes(idx)
+        );
+        if (matchingIndex !== -1) {
+          setSelectedIndices((prev) => [...prev, matchingIndex]);
+        }
+      }
+    }
+    setPendingAdAction(null);
+  };
+
+  const handlePickLetter = (index) => {
+    if (selectedIndices.includes(index)) return;
+    if (selectedIndices.length >= answerChars.length) return;
+
+    const nextSelected = [...selectedIndices, index];
+    setSelectedIndices(nextSelected);
+
+    if (nextSelected.length === answerChars.length) {
+      const formedWord = nextSelected.map((i) => currentLevel.tiles[i].char).join('');
+      if (formedWord === currentLevel.answer) {
+        setTimeout(() => {
+          setCoins((c) => c + currentLevel.reward);
+          Alert.alert(
+            'مبروك الجواب صحيح',
+            `الكلمة هي: ${currentLevel.answer} (+${currentLevel.reward})`,
+            [
+              {
+                text: 'التالي',
+                onPress: () => {
+                  setSelectedIndices([]);
+                  setLevelIndex((prev) => (prev + 1 < LEVELS.length ? prev + 1 : 0));
+                },
+              },
+            ]
+          );
+        }, 200);
+      } else {
+        setTimeout(() => {
+          setHearts((h) => (h > 1 ? h - 1 : 3));
+          Alert.alert('خطأ في الكلمة', 'حاول مرة أخرى');
+          setSelectedIndices([]);
+        }, 250);
+      }
+    }
+  };
+
+  const handleRemoveLast = () => {
+    setSelectedIndices((prev) => prev.slice(0, -1));
+  };
+
+  const handleRevealLetter = () => {
+    const nextPos = selectedIndices.length;
+    if (nextPos >= answerChars.length) return;
+
+    if (coins < 50) {
+      Alert.alert(
+        'رصيدك غير كافي',
+        'شاهد فيديو لربح 100 نقطة ذهبية',
+        [
+          { text: 'إلغاء', style: 'cancel' },
+          {
+            text: 'مشاهدة فيديو (+100)',
+            onPress: () =>
+              startVideoAd(
+                'إعلان فيديو لربح 100 نقطة',
+                ADMOB_CONFIG.rewardedId,
+                'earn_coins'
+              ),
+          },
+        ]
+      );
+      return;
+    }
+
+    const targetChar = answerChars[nextPos];
+    const matchingIndex = currentLevel.tiles.findIndex(
+      (item, idx) => item.char === targetChar && !selectedIndices.includes(idx)
+    );
+
+    if (matchingIndex !== -1) {
+      setCoins((c) => c - 50);
+      setSelectedIndices((prev) => [...prev, matchingIndex]);
+    }
+  };
+
+  const handleSkipLevel = () => {
+    startVideoAd(
+      'إعلان فيديو لتخطي السؤال',
+      ADMOB_CONFIG.interstitialId,
+      'skip_level'
+    );
+  };
+
+  const handleDailyChallenge = () => {
+    startVideoAd(
+      'إعلان تحدي اليوم (+100)',
+      ADMOB_CONFIG.rewardedId,
+      'earn_coins'
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F4EAD4" />
+      <View style={styles.appContainer}>
+        {/* الزخرفة الجانبية اليسرى */}
+        <View style={styles.leftBorderDecor}>
+          <MoroccanZelligeBorder />
+        </View>
+
+        {/* المحتوى الرئيسي */}
+        <View style={styles.mainCanvas}>
+          {/* شريط الإحصائيات العلوي */}
+          <View style={styles.topStatsRow}>
+            <View style={styles.levelBadge}>
+              <Text style={styles.levelBadgeText}>المستوى {currentLevel.id}</Text>
+            </View>
+
+            <View style={styles.statPill}>
+              <Text style={styles.statIcon}>🪙</Text>
+              <Text style={styles.statNumber}>{coins}</Text>
+            </View>
+
+            <View style={styles.statPill}>
+              <Text style={styles.statIcon}>❤️</Text>
+              <Text style={styles.statNumber}>{hearts}</Text>
+            </View>
+
+            <TouchableOpacity style={styles.gearButton}>
+              <Text style={styles.gearText}>⚙️</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* عنوان اللعبة */}
+          <View style={styles.headerContainer}>
+            <View style={styles.titleWrapper}>
+              <Text style={styles.titleKalimat}>كلمات</Text>
+              <Text style={styles.titleMaghribiya}>مَغْرِبِيَّة</Text>
+            </View>
+            <View style={styles.ribbonWrapper}>
+              <Text style={styles.ribbonText}>حجايات وأمثال شعبية</Text>
+            </View>
+          </View>
+
+          {/* كارت اللغز والرمانة */}
+          <View style={styles.riddleCard}>
+            <View style={styles.archDecorTop} />
+            <View style={styles.illustrationBox}>
+              <Text style={styles.illustrationEmoji}>🍎 🏮</Text>
+            </View>
+            <Text style={styles.questionText}>{currentLevel.question}</Text>
+          </View>
+
+          {/* خانات الإجابة */}
+          <View style={styles.answerSlotsRow}>
+            {answerChars.map((_, idx) => {
+              const pickedIdx = selectedIndices[idx];
+              const letter = pickedIdx !== undefined ? currentLevel.tiles[pickedIdx].char : '';
+              return (
+                <TouchableOpacity
+                  key={idx}
+                  activeOpacity={0.8}
+                  onPress={handleRemoveLast}
+                  style={[styles.slotBox, letter ? styles.slotBoxFilled : null]}
+                >
+                  <Text style={styles.slotLetter}>{letter}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          {/* لوحة الحروف */}
+          <View style={styles.keyboardContainer}>
+            <View style={styles.keyboardGrid}>
+              {currentLevel.tiles.map((tile, idx) => {
+                const isUsed = selectedIndices.includes(idx);
+                return (
+                  <TouchableOpacity
+                    key={idx}
+                    activeOpacity={0.75}
+                    disabled={isUsed}
+                    onPress={() => handlePickLetter(idx)}
+                    style={[
+                      styles.tileButton,
+                      {
+                        backgroundColor: isUsed ? '#DCD3C4' : tile.bg,
+                        borderBottomColor: isUsed ? '#B8AE9E' : tile.border,
+                      },
+                    ]}
+                  >
+                    <Text style={[styles.tileText, isUsed && { color: '#9E9484' }]}>
+                      {tile.char}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* أزرار المساعدة السفلية */}
+          <View style={styles.actionButtonsRow}>
+            <TouchableOpacity style={styles.actionBtn} onPress={handleRevealLetter}>
+              <Text style={styles.btnIcon}>💡</Text>
+              <Text style={styles.btnLabel}>كشف حرف</Text>
+              <Text style={styles.btnCost}>(50 🪙)</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.actionBtn} onPress={handleSkipLevel}>
+              <Text style={styles.btnIcon}>🎬</Text>
+              <Text style={styles.btnLabel}>تخطي السؤال</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.actionBtn} onPress={handleDailyChallenge}>
+              <Text style={styles.btnIcon}>🎁</Text>
+              <Text style={styles.btnLabel}>تحدي اليوم</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* مساحة الإعلان السفلي */}
+          <View style={styles.bottomAdPlaceholder}>
+            <Text style={styles.adPlaceholderText}>إعلان بانر AdMob</Text>
+          </View>
+        </View>
+
+        {/* الزخرفة الجانبية اليمنى */}
+        <View style={styles.rightBorderDecor}>
+          <MoroccanZelligeBorder />
+        </View>
+
+        {/* نافذة الإعلانات */}
+        <Modal visible={adModalVisible} transparent animationType="fade">
+          <View style={styles.adOverlay}>
+            <View style={styles.adCard}>
+              <Text style={styles.adBadgeText}>AdMob Video</Text>
+              <Text style={styles.adModalTitle}>{adTitle}</Text>
+              <View style={styles.adVideoBox}>
+                <Text style={styles.adPlayIcon}>▶️</Text>
+                <Text style={styles.adVideoSub}>
+                  {adCountdown > 0
+                    ? `جاري عرض الفيديو... ${adCountdown}ث`
+                    : 'اكتمل الفيديو'}
+                </Text>
+                <Text style={styles.adUnitText}>{adUnitId}</Text>
+              </View>
+
+              <View style={styles.adActionsRow}>
+                <TouchableOpacity
+                  style={styles.adCloseBtn}
+                  onPress={() => {
+                    setAdModalVisible(false);
+                    setPendingAdAction(null);
+                  }}
+                >
+                  <Text style={styles.adCloseText}>إغلاق</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[
+                    styles.adClaimBtn,
+                    adCountdown > 0 && { backgroundColor: '#9E9382' },
+                  ]}
+                  disabled={adCountdown > 0}
+                  onPress={handleFinishAd}
+                >
+                  <Text style={styles.adClaimText}>
+                    {adCountdown > 0 ? `${adCountdown}ث` : 'استلام المكافأة'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#F5EBD5',
   },
-  {
-    id: 5,
-    art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0645\u062f\u064a\u0646\u0629 \u0645\u063a\u0631\u0628\u064a\u0629 \u062a\u0644\u0642\u0628 \u0628\u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0639\u0644\u0645\u064a\u0629\u061f',
-    answer: '\u0641\u0627\u0633',
-    tiles: [
-      { char: '\u0641', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0637', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 90,
+  appContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: '#F5EBD5',
   },
-  {
-    id: 6,
-    art: 'pomegranate',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u062a\u0642\u0627\u0637\u0639: \u0643\u0644\u0645\u0629 \u062a\u062c\u0645\u0639 \u0628\u064a\u0646 \u062d\u0633\u0646 \u0627\u0644\u062e\u0644\u0642 \u0648\u0648\u0642\u0627\u0631 \u0627\u0644\u0645\u0631\u0621\u061f',
-    answer: '\u0645\u0631\u0648\u0621\u0629',
-    tiles: [
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0648', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0621', bg: '#216E58', border: '#134436' },
-      { char: '\u0629', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062d', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 100,
+  leftBorderDecor: {
+    width: 22,
+    height: '100%',
+    backgroundColor: '#FAF1DD',
+    borderRightWidth: 1.5,
+    borderRightColor: '#DCC395',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  {
-    id: 7,
-    art: 'teapot',
-    question:
-      '\u0644\u063a\u0632 \u0645\u063a\u0631\u0628\u064a \u0635\u0639\u0628: \u064a\u0645\u0634\u064a \u0628\u0644\u0627 \u0631\u062c\u0644\u064a\u0646 \u0648\u064a\u0628\u0643\u064a \u0628\u0644\u0627 \u0639\u064a\u0646\u064a\u0646\u061f',
-    answer: '\u0633\u062d\u0627\u0628',
-    tiles: [
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u062d', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0642', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 110,
+  rightBorderDecor: {
+    width: 22,
+    height: '100%',
+    backgroundColor: '#FAF1DD',
+    borderLeftWidth: 1.5,
+    borderLeftColor: '#DCC395',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  {
-    id: 8,
-    art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0648\u062a\u0631\u0627\u062b: \u0641\u0646 \u0645\u063a\u0631\u0628\u064a \u0623\u0635\u064a\u0644 \u064a\u0639\u062a\u0645\u062f \u0639\u0644\u0649 \u062a\u0642\u0637\u064a\u0639 \u0627\u0644\u062e\u0632\u0641 \u0627\u0644\u0645\u0644\u0648\u0646 \u0644\u062a\u0634\u0643\u064a\u0644 \u0644\u0648\u062d\u0627\u062a \u0647\u0646\u062f\u0633\u064a\u0629\u061f',
-    answer: '\u0632\u0644\u064a\u062c',
-    tiles: [
-      { char: '\u0632', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u0641', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 120,
+  zelligeBorder: {
+    flex: 1,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingVertical: 10,
   },
-  {
-    id: 9,
-    art: 'pomegranate',
-    question:
-      '\u062d\u062c\u0627\u064a\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u064a\u0644\u0628\u0633 \u0645\u0626\u0627\u062a \u0627\u0644\u0642\u0641\u0627\u0637\u064a\u0646 \u0648\u064a\u0628\u0642\u0649 \u0648\u0627\u0642\u0641\u0627 \u0641\u064a \u0645\u0643\u0627\u0646\u0647 \u0644\u0627 \u064a\u062a\u062d\u0631\u0643\u061f',
-    answer: '\u0645\u0644\u0641\u0648\u0641',
-    tiles: [
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0641', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u062d', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 130,
+  tileDot: {
+    width: 11,
+    height: 11,
+    borderRadius: 2,
+    transform: [{ rotate: '45deg' }],
+    marginVertical: 4,
+    borderWidth: 0.8,
+    borderColor: '#FFF',
   },
-  {
-    id: 10,
-    art: 'teapot',
-    question:
-      '\u0643\u0644\u0645\u0627\u062a \u0645\u062a\u0642\u0627\u0637\u0639\u0629 \u0648\u0645\u0639\u0627\u0646\u064a: \u0635\u0641\u0629 \u0645\u0646 \u064a\u0643\u062a\u0645 \u0627\u0644\u0623\u0633\u0631\u0627\u0631 \u0648\u0644\u0627 \u064a\u0628\u0648\u062d \u0628\u0647\u0627\u061f',
-    answer: '\u0643\u062a\u0648\u0645',
-    tiles: [
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u062a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0648', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u062d', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 140,
+  mainCanvas: {
+    flex: 1,
+    paddingHorizontal: 10,
+    paddingTop: 8,
+    paddingBottom: 6,
+    justifyContent: 'space-between',
   },
-  {
-    id: 11,
-    art: 'mosque',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u0639\u0628\u0631\u0629: \u0633\u0644\u0627\u062d \u0627\u0644\u0639\u0627\u0642\u0644 \u0639\u0646\u062f \u0627\u0644\u063a\u0636\u0628 \u0648\u0627\u0644\u0634\u062f\u0627\u0626\u062f\u061f',
-    answer: '\u0627\u0644\u062d\u0644\u0645',
-    tiles: [
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062d', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0635', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0641', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 150,
+  topStatsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 2,
+    marginBottom: 6,
   },
-  {
-    id: 12,
-    art: 'pomegranate',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0622\u0644\u0629 \u0645\u0648\u0633\u064a\u0642\u064a\u0629 \u0648\u062a\u0631\u064a\u0629 \u0645\u063a\u0631\u0628\u064a\u0629 \u062a\u0631\u0627\u0641\u0642 \u0627\u0644\u0645\u0644\u062d\u0648\u0646 \u0648\u0627\u0644\u063a\u0631\u0646\u0627\u0637\u064a\u061f',
-    answer: '\u0643\u0645\u0627\u0646\u062c\u0629',
-    tiles: [
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u062c', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0629', bg: '#216E58', border: '#134436' },
-      { char: '\u0639', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062f', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 160,
+  levelBadge: {
+    backgroundColor: '#FAF3E3',
+    borderWidth: 1.5,
+    borderColor: '#C59F59',
+    borderRadius: 15,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    elevation: 2,
   },
-  {
-    id: 13,
-    art: 'teapot',
-    question:
-      '\u0643\u0644\u0645\u0627\u062a \u0645\u062a\u0642\u0627\u0637\u0639\u0629: \u0645\u0639\u0646\u0649 \u0627\u0644\u0635\u0628\u0631 \u0627\u0644\u062c\u0645\u064a\u0644 \u0648\u0627\u0644\u062b\u0628\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0631\u0623\u064a \u0627\u0644\u0635\u062d\u064a\u062d\u061f',
-    answer: '\u0623\u0646\u0627\u0629',
-    tiles: [
-      { char: '\u0623', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0629', bg: '#216E58', border: '#134436' },
-      { char: '\u0635', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 170,
+  levelBadgeText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#3B2818',
   },
-  {
-    id: 14,
-    art: 'mosque',
-    question:
-      '\u0644\u063a\u0632 \u0645\u063a\u0631\u0628\u064a: \u0623\u062e\u0648\u0627\u0646 \u0627\u062b\u0646\u0627\u0646 \u064a\u0631\u064a\u0627\u0646 \u0643\u0644 \u0634\u064a\u0621 \u0648\u0644\u0627 \u064a\u0644\u062a\u0642\u064a\u0627\u0646 \u0623\u0628\u062f\u0627\u061f',
-    answer: '\u0639\u064a\u0646\u0627\u0646',
-    tiles: [
-      { char: '\u0639', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0642', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 180,
+  statPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FAF3E3',
+    borderWidth: 1.5,
+    borderColor: '#C59F59',
+    borderRadius: 15,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    gap: 4,
+    elevation: 2,
   },
-  {
-    id: 15,
-    art: 'pomegranate',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0634\u062c\u0631\u0629 \u0645\u063a\u0631\u0628\u064a\u0629 \u0646\u0627\u062f\u0631\u0629 \u064a\u0633\u062a\u062e\u0631\u062c \u0645\u0646 \u062b\u0645\u0627\u0631\u0647\u0627 \u0632\u064a\u062a \u062b\u0645\u064a\u0646\u061f',
-    answer: '\u0623\u0631\u0643\u0627\u0646',
-    tiles: [
-      { char: '\u0623', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0632', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u062a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 190,
+  statIcon: {
+    fontSize: 13,
   },
-  {
-    id: 16,
-    art: 'teapot',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u062a\u0642\u0627\u0637\u0639: \u062e\u0644\u0642 \u064a\u062c\u0639\u0644 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u064a\u0641\u064a \u0628\u0648\u0639\u062f\u0647 \u0648\u064a\u0635\u062f\u0642 \u0641\u064a \u0642\u0648\u0644\u0647\u061f',
-    answer: '\u0648\u0641\u0627\u0621',
-    tiles: [
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0641', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0621', bg: '#216E58', border: '#134436' },
-      { char: '\u0635', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062f', bg: '#216E58', border: '#134436' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 200,
+  statNumber: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#3B2818',
   },
-  {
-    id: 17,
-    art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0623\u0643\u0644\u0629 \u0645\u063a\u0631\u0628\u064a\u0629 \u062a\u0642\u0644\u064a\u062f\u064a\u0629 \u062a\u0637\u0628\u062e \u0639\u0644\u0649 \u0646\u0627\u0631 \u0647\u0627\u062f\u0626\u0629 \u0641\u064a \u0625\u0646\u0627\u0621 \u0637\u064a\u0646\u064a\u061f',
-    answer: '\u0637\u0627\u062c\u064a\u0646',
-    tiles: [
-      { char: '\u0637', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062c', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 210,
+  gearButton: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#FAF3E3',
+    borderWidth: 1.5,
+    borderColor: '#C59F59',
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 2,
   },
-  {
-    id: 18,
-    art: 'pomegranate',
-    question:
-      '\u0644\u063a\u0632 \u0645\u063a\u0631\u0628\u064a: \u064a\u0643\u0628\u0631 \u0643\u0644\u0645\u0627 \u0623\u062e\u0630\u0646\u0627 \u0645\u0646\u0647 \u0648\u064a\u0635\u063a\u0631 \u0643\u0644\u0645\u0627 \u0623\u0636\u0641\u0646\u0627 \u0625\u0644\u064a\u0647\u061f',
-    answer: '\u062d\u0641\u0631\u0629',
-    tiles: [
-      { char: '\u062d', bg: '#216E58', border: '#134436' },
-      { char: '\u0641', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0629', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 220,
+  gearText: {
+    fontSize: 14,
   },
-  {
-    id: 19,
-    art: 'teapot',
-    question:
-      '\u0643\u0644\u0645\u0627\u062a \u0645\u062a\u0642\u0627\u0637\u0639\u0629: \u0645\u0639\u0646\u0649 \u0627\u0644\u062d\u0643\u0645\u0629 \u0648\u062d\u0633\u0646 \u0627\u0644\u062a\u062f\u0628\u064a\u0631 \u0641\u064a \u0627\u0644\u0623\u0645\u0648\u0631\u061f',
-    answer: '\u0631\u0634\u062f',
-    tiles: [
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0634', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062f', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062d', bg: '#216E58', border: '#134436' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 230,
+  headerContainer: {
+    alignItems: 'center',
+    marginBottom: 6,
   },
-  {
-    id: 20,
-    art: 'mosque',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u062b\u0642\u0627\u0641\u0629: \u0642\u0648\u0629 \u0627\u0644\u0639\u0632\u064a\u0645\u0629 \u0648\u0639\u062f\u0645 \u0627\u0644\u062a\u0631\u0627\u062c\u0639 \u0623\u0645\u0627\u0645 \u0627\u0644\u0635\u0639\u0627\u0628\u061f',
-    answer: '\u0625\u0635\u0631\u0627\u0631',
-    tiles: [
-      { char: '\u0625', bg: '#216E58', border: '#134436' },
-      { char: '\u0635', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0639', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0632', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 250,
+  titleWrapper: {
+    alignItems: 'center',
   },
-  {
-    id: 21,
-    art: 'teapot',
-    question:
-      '\u0645\u062b\u0644 \u0645\u063a\u0631\u0628\u064a: \u0627\u0644\u0644\u064a \u0645\u0627 \u0639\u0646\u062f\u0648 \u0633\u064a\u062f\u0648 \u0639\u0646\u062f\u0648...',
-    answer: '\u0644\u0627\u0644\u0627\u0647',
-    tiles: [
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0647', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062f', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 260,
+  titleKalimat: {
+    fontSize: 34,
+    fontWeight: '900',
+    color: '#E5A93B',
+    textShadowColor: '#5C3B09',
+    textShadowOffset: { width: 1.5, height: 1.5 },
+    textShadowRadius: 1,
+    lineHeight: 38,
   },
-  {
-    id: 22,
-    art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0645\u062f\u064a\u0646\u0629 \u0645\u063a\u0631\u0628\u064a\u0629 \u062a\u0639\u0631\u0641 \u0628\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0632\u0631\u0642\u0627\u0621 \u0641\u064a \u062c\u0628\u0627\u0644 \u0627\u0644\u0631\u064a\u0641\u061f',
-    answer: '\u0634\u0641\u0634\u0627\u0648\u0646',
-    tiles: [
-      { char: '\u0634', bg: '#216E58', border: '#134436' },
-      { char: '\u0641', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 270,
+  titleMaghribiya: {
+    fontSize: 36,
+    fontWeight: '900',
+    color: '#1E6B54',
+    textShadowColor: '#0E382B',
+    textShadowOffset: { width: 1.5, height: 1.5 },
+    textShadowRadius: 1,
+    lineHeight: 40,
+    marginTop: -2,
   },
-  {
-    id: 23,
-    art: 'pomegranate',
-    question:
-      '\u062d\u062c\u0627\u064a\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0634\u064a\u0621 \u064a\u0642\u0631\u0635\u0643 \u0648\u0644\u0627 \u062a\u0631\u0627\u0647 \u0628\u0639\u064a\u0646\u0643\u061f',
-    answer: '\u0627\u0644\u062c\u0648\u0639',
-    tiles: [
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062c', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0648', bg: '#216E58', border: '#134436' },
-      { char: '\u0639', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u062f', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 280,
+  ribbonWrapper: {
+    backgroundColor: '#FFFDF8',
+    borderWidth: 1.5,
+    borderColor: '#C9B38C',
+    borderRadius: 16,
+    paddingHorizontal: 18,
+    paddingVertical: 3,
+    marginTop: 4,
+    elevation: 1,
   },
-  {
-    id: 24,
-    art: 'teapot',
-    question:
-      '\u0643\u0644\u0645\u0627\u062a \u0645\u062a\u0642\u0627\u0637\u0639\u0629: \u0645\u0639\u0646\u0649 \u0627\u0644\u0643\u0631\u0645 \u0648\u0627\u0644\u0633\u062e\u0627\u0621 \u0648\u062d\u0633\u0646 \u0627\u0644\u0636\u064a\u0627\u0641\u0629\u061f',
-    answer: '\u062c\u0648\u062f',
-    tiles: [
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u062f', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 290,
+  ribbonText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#3B2818',
   },
-  {
-    id: 25,
-    art: 'mosque',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0644\u0628\u0627\u0633 \u062a\u0642\u0644\u064a\u062f\u064a \u0645\u063a\u0631\u0628\u064a \u0639\u0631\u064a\u0642 \u064a\u0631\u062a\u062f\u064a\u0647 \u0627\u0644\u0631\u062c\u0627\u0644 \u0648\u0627\u0644\u0646\u0633\u0627\u0621 \u0628\u0642\u0628\u0639\u0629\u061f',
-    answer: '\u062c\u0644\u0627\u0628\u0629',
-    tiles: [
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0629', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u0641', bg: '#216E58', border: '#134436' },
-      { char: '\u0637', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 300,
+  riddleCard: {
+    backgroundColor: '#FAF3E6',
+    borderWidth: 2,
+    borderColor: '#D6BF96',
+    borderRadius: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    alignItems: 'center',
+    elevation: 2,
+    marginBottom: 6,
   },
-  {
-    id: 26,
-    art: 'pomegranate',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u0639\u0628\u0631\u0629: \u0639\u0643\u0633 \u0627\u0644\u062a\u0633\u0631\u0639 \u0648\u0641\u064a\u0647 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0646\u062c\u0627\u062d\u061f',
-    answer: '\u062a\u0623\u0646\u064a',
-    tiles: [
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-      { char: '\u0623', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-      { char: '\u0639', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u0629', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0645', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 320,
+  archDecorTop: {
+    width: '100%',
+    height: 8,
+    borderBottomWidth: 1.5,
+    borderBottomColor: '#D6BF96',
+    marginBottom: 6,
   },
-  {
-    id: 27,
-    art: 'teapot',
-    question:
-      '\u0645\u062b\u0644 \u0645\u063a\u0631\u0628\u064a: \u062f\u064a\u0631 \u0627\u0644\u062e\u064a\u0631 \u0648\u062a\u0644\u0642\u0627\u0647 \u0641\u064a...',
-    answer: '\u0637\u0631\u064a\u0642\u0643',
-    tiles: [
-      { char: '\u0637', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u0643', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u062e', bg: '#216E58', border: '#134436' },
-      { char: '\u0628', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 340,
+  illustrationBox: {
+    backgroundColor: '#F3E5CE',
+    borderWidth: 1.5,
+    borderColor: '#D6BF96',
+    borderRadius: 22,
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    marginBottom: 8,
   },
-  {
-    id: 28,
-    art: 'mosque',
-    question:
-      '\u0644\u063a\u0632 \u0645\u063a\u0631\u0628\u064a \u0635\u0639\u0628: \u0644\u0647 \u0623\u0633\u0646\u0627\u0646 \u0643\u062b\u064a\u0631\u0629 \u0648\u0644\u0643\u0646\u0647 \u0644\u0627 \u064a\u0639\u0636 \u0623\u0628\u062f\u0627\u061f',
-    answer: '\u0645\u0634\u0637',
-    tiles: [
-      { char: '\u0645', bg: '#216E58', border: '#134436' },
-      { char: '\u0634', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0637', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0633', bg: '#216E58', border: '#134436' },
-      { char: '\u0646', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#216E58', border: '#134436' },
-      { char: '\u0644', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0643', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 360,
+  illustrationEmoji: {
+    fontSize: 26,
   },
-  {
-    id: 29,
-    art: 'pomegranate',
-    question:
-      '\u062b\u0642\u0627\u0641\u0629 \u0645\u063a\u0631\u0628\u064a\u0629: \u0623\u0639\u0644\u0649 \u0642\u0645\u0629 \u062c\u0628\u0644\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u063a\u0631\u0628 \u0648\u0634\u0645\u0627\u0644 \u0625\u0641\u0631\u064a\u0642\u064a\u0627\u061f',
-    answer: '\u062a\u0648\u0628\u0642\u0627\u0644',
-    tiles: [
-      { char: '\u062a', bg: '#216E58', border: '#134436' },
-      { char: '\u0648', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0628', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0642', bg: '#216E58', border: '#134436' },
-      { char: '\u0627', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0644', bg: '#216E58', border: '#134436' },
-      { char: '\u062c', bg: '#216E58', border: '#134436' },
-      { char: '\u0631', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0645', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0646', bg: '#216E58', border: '#134436' },
-      { char: '\u0633', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u064a', bg: '#216E58', border: '#134436' },
-    ],
-    reward: 380,
+  questionText: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#2B1B10',
+    textAlign: 'center',
+    lineHeight: 25,
   },
-  {
-    id: 30,
-    art: 'mosque',
-    question:
-      '\u062d\u0643\u0645\u0629 \u0648\u062b\u0642\u0627\u0641\u0629: \u062a\u0627\u062c \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0648\u0633\u0631 \u0646\u062c\u0627\u062d\u0647 \u0648\u0639\u0644\u0648 \u0642\u062f\u0631\u0647 \u0628\u064a\u0646 \u0627\u0644\u0646\u0627\u0633\u061f',
-    answer: '\u0623\u062e\u0644\u0627\u0642',
-    tiles: [
-      { char: '\u0623', bg: '#216E58', border: '#134436' },
-      { char: '\u062e', bg: '#D49A3A', border: '#996B1E' },
-      { char: '\u0644', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0627', bg: '#216E58', border: '#134436' },
-      { char: '\u0642', bg: '#C64B32', border: '#8A2E1B' },
-      { char: '\u0639', bg: '#216E58', border: '#13443
+  answerSlotsRow: {
+    flexDirection: 'row-reverse',
+    justifyContent: 'center',
+    gap: 6,
+    marginBottom: 8,
+  },
+  slotBox: {
+    width: 44,
+    height: 46,
+    borderRadius: 10,
+    backgroundColor: '#F3E7D3',
+    borderWidth: 2,
+    borderColor: '#C5AD84',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  slotBoxFilled: {
+    backgroundColor: '#FFFDF9',
+    borderColor: '#8E6B38',
+  },
+  slotLetter: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#2B1B10',
+  },
+  keyboardContainer: {
+    backgroundColor: '#EFE3CE',
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: '#C9B28B',
+    padding: 8,
+    marginBottom: 8,
+  },
+  keyboardGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8,
+  },
+  tileButton: {
+    width: '15.2%',
+    aspectRatio: 1,
+    borderRadius: 8,
+    borderBottomWidth: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 2,
+  },
+  tileText: {
+    color: '#FFFFFF',
+    fontSize: 19,
+    fontWeight: 'bold',
+  },
+  actionButtonsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 6,
+    marginBottom: 6,
+  },
+  actionBtn: {
+    flex: 1,
+    backgroundColor: '#FFFDF8',
+    borderWidth: 1.5,
+    borderColor: '#C9B28B',
+    borderBottomWidth: 3,
+    borderRadius: 12,
+    paddingVertical: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 1,
+  },
+  btnIcon: {
+    fontSize: 16,
+    marginBottom: 2,
+  },
+  btnLabel: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: '#2B1B10',
+    textAlign: 'center',
+  },
+  btnCost: {
+    fontSize: 9,
+    fontWeight: 'bold',
+    color: '#7A541D',
+  },
+  bottomAdPlaceholder: {
+    height: 38,
+    backgroundColor: '#FFFDF8',
+    borderWidth: 1,
+    borderColor: '#C9B28B',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  adPlaceholderText: {
+    fontSize: 11,
+    color: '#8C7A63',
+  },
+  adOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.65)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  adCard: {
+    width: '100%',
+    backgroundColor: '#FFFDF8',
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: '#C59F59',
+    padding: 16,
+    alignItems: 'center',
+  },
+  adBadgeText: {
+    backgroundColor: '#1F6A55',
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: 'bold',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+    marginBottom: 8,
+  },
+  adModalTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#2B1B10',
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  adVideoBox: {
+    width: '100%',
+    backgroundColor: '#EFE3CE',
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#C9B28B',
+    paddingVertical: 22,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  adPlayIcon: {
+    fontSize: 32,
+    marginBottom: 6,
+  },
+  adVideoSub: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#1F6A55',
+    textAlign: 'center',
+    marginBottom: 6,
+  },
+  adUnitText: {
+    fontSize: 10,
+    color: '#7A6A53',
+    textAlign: 'center',
+  },
+  adActionsRow: {
+    flexDirection: 'row',
+    width: '100%',
+    gap: 10,
+  },
+  adCloseBtn: {
+    flex: 1,
+    backgroundColor: '#E5DAC8',
+    paddingVertical: 10,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  adCloseText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#3B2818',
+  },
+  adClaimBtn: {
+    flex: 2,
+    backgroundColor: '#1F6A55',
+    paddingVertical: 10,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  adClaimText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+});
