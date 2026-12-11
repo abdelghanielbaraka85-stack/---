@@ -8,11 +8,10 @@ import {
   Alert,
   StatusBar,
   Modal,
-  ScrollView,
-  Dimensions,
+  ImageBackground,
 } from 'react-native';
 
-const { width } = Dimensions.get('window');
+const BG_IMAGE = require('./1796955044594.jpg');
 
 const ADMOB_CONFIG = {
   bannerId: 'ca-app-pub-3940256099942544/6300978111',
@@ -23,7 +22,6 @@ const ADMOB_CONFIG = {
 const LEVELS = [
   {
     id: 1,
-    art: 'pomegranate_lantern',
     question: 'لغز شعبي مغربي:\nقدّو قد الفول، وعندو ميات رسول.. شنو هو؟',
     answer: 'رمانة',
     tiles: [
@@ -44,7 +42,6 @@ const LEVELS = [
   },
   {
     id: 2,
-    art: 'teapot',
     question: 'مثل مغربي:\nاللي فات مات واللي جاي...',
     answer: 'مكتوب',
     tiles: [
@@ -65,7 +62,6 @@ const LEVELS = [
   },
   {
     id: 3,
-    art: 'mosque',
     question: 'ثقافة مغربية:\nصومعة تاريخية شهيرة في الرباط؟',
     answer: 'حسان',
     tiles: [
@@ -86,19 +82,6 @@ const LEVELS = [
   },
 ];
 
-function MoroccanZelligeBorder() {
-  return (
-    <View style={styles.zelligeBorder}>
-      <View style={[styles.tileDot, { backgroundColor: '#1F6A55' }]} />
-      <View style={[styles.tileDot, { backgroundColor: '#D49A3A' }]} />
-      <View style={[styles.tileDot, { backgroundColor: '#C64B32' }]} />
-      <View style={[styles.tileDot, { backgroundColor: '#1F6A55' }]} />
-      <View style={[styles.tileDot, { backgroundColor: '#D49A3A' }]} />
-      <View style={[styles.tileDot, { backgroundColor: '#C64B32' }]} />
-    </View>
-  );
-}
-
 export default function App() {
   const [levelIndex, setLevelIndex] = useState(0);
   const [coins, setCoins] = useState(350);
@@ -115,13 +98,10 @@ export default function App() {
   const answerChars = currentLevel.answer.split('');
 
   useEffect(() => {
-    if (!adModalVisible) return;
-    if (adCountdown <= 0) return;
-
+    if (!adModalVisible || adCountdown <= 0) return;
     const timer = setTimeout(() => {
       setAdCountdown((prev) => prev - 1);
     }, 1000);
-
     return () => clearTimeout(timer);
   }, [adModalVisible, adCountdown]);
 
@@ -141,17 +121,6 @@ export default function App() {
     } else if (pendingAdAction === 'skip_level') {
       setSelectedIndices([]);
       setLevelIndex((prev) => (prev + 1 < LEVELS.length ? prev + 1 : 0));
-    } else if (pendingAdAction === 'reveal_idea') {
-      const nextPos = selectedIndices.length;
-      if (nextPos < answerChars.length) {
-        const targetChar = answerChars[nextPos];
-        const matchingIndex = currentLevel.tiles.findIndex(
-          (item, idx) => item.char === targetChar && !selectedIndices.includes(idx)
-        );
-        if (matchingIndex !== -1) {
-          setSelectedIndices((prev) => [...prev, matchingIndex]);
-        }
-      }
     }
     setPendingAdAction(null);
   };
@@ -201,22 +170,18 @@ export default function App() {
     if (nextPos >= answerChars.length) return;
 
     if (coins < 50) {
-      Alert.alert(
-        'رصيدك غير كافي',
-        'شاهد فيديو لربح 100 نقطة ذهبية',
-        [
-          { text: 'إلغاء', style: 'cancel' },
-          {
-            text: 'مشاهدة فيديو (+100)',
-            onPress: () =>
-              startVideoAd(
-                'إعلان فيديو لربح 100 نقطة',
-                ADMOB_CONFIG.rewardedId,
-                'earn_coins'
-              ),
-          },
-        ]
-      );
+      Alert.alert('رصيدك غير كافي', 'شاهد فيديو لربح 100 نقطة ذهبية', [
+        { text: 'إلغاء', style: 'cancel' },
+        {
+          text: 'مشاهدة فيديو (+100)',
+          onPress: () =>
+            startVideoAd(
+              'إعلان فيديو لربح 100 نقطة',
+              ADMOB_CONFIG.rewardedId,
+              'earn_coins'
+            ),
+        },
+      ]);
       return;
     }
 
@@ -249,15 +214,13 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F4EAD4" />
-      <View style={styles.appContainer}>
-        {/* الزخرفة الجانبية اليسرى */}
-        <View style={styles.leftBorderDecor}>
-          <MoroccanZelligeBorder />
-        </View>
-
-        {/* المحتوى الرئيسي */}
-        <View style={styles.mainCanvas}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F5EBD5" />
+      <ImageBackground
+        source={BG_IMAGE}
+        style={styles.bgImage}
+        resizeMode="stretch"
+      >
+        <View style={styles.contentOverlay}>
           {/* شريط الإحصائيات العلوي */}
           <View style={styles.topStatsRow}>
             <View style={styles.levelBadge}>
@@ -281,21 +244,16 @@ export default function App() {
 
           {/* عنوان اللعبة */}
           <View style={styles.headerContainer}>
-            <View style={styles.titleWrapper}>
-              <Text style={styles.titleKalimat}>كلمات</Text>
-              <Text style={styles.titleMaghribiya}>مَغْرِبِيَّة</Text>
-            </View>
+            <Text style={styles.titleKalimat}>كلمات</Text>
+            <Text style={styles.titleMaghribiya}>مَغْرِبِيَّة</Text>
             <View style={styles.ribbonWrapper}>
               <Text style={styles.ribbonText}>حجايات وأمثال شعبية</Text>
             </View>
           </View>
 
-          {/* كارت اللغز والرمانة */}
+          {/* كارت اللغز */}
           <View style={styles.riddleCard}>
-            <View style={styles.archDecorTop} />
-            <View style={styles.illustrationBox}>
-              <Text style={styles.illustrationEmoji}>🍎 🏮</Text>
-            </View>
+            <Text style={styles.illustrationEmoji}>🍎 🏮</Text>
             <Text style={styles.questionText}>{currentLevel.question}</Text>
           </View>
 
@@ -318,48 +276,42 @@ export default function App() {
           </View>
 
           {/* لوحة الحروف */}
-          <View style={styles.keyboardContainer}>
-            <View style={styles.keyboardGrid}>
-              {currentLevel.tiles.map((tile, idx) => {
-                const isUsed = selectedIndices.includes(idx);
-                return (
-                  <TouchableOpacity
-                    key={idx}
-                    activeOpacity={0.75}
-                    disabled={isUsed}
-                    onPress={() => handlePickLetter(idx)}
-                    style={[
-                      styles.tileButton,
-                      {
-                        backgroundColor: isUsed ? '#DCD3C4' : tile.bg,
-                        borderBottomColor: isUsed ? '#B8AE9E' : tile.border,
-                      },
-                    ]}
-                  >
-                    <Text style={[styles.tileText, isUsed && { color: '#9E9484' }]}>
-                      {tile.char}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
+          <View style={styles.keyboardGrid}>
+            {currentLevel.tiles.map((tile, idx) => {
+              const isUsed = selectedIndices.includes(idx);
+              return (
+                <TouchableOpacity
+                  key={idx}
+                  activeOpacity={0.75}
+                  disabled={isUsed}
+                  onPress={() => handlePickLetter(idx)}
+                  style={[
+                    styles.tileButton,
+                    {
+                      backgroundColor: isUsed ? '#DCD3C4' : tile.bg,
+                      borderBottomColor: isUsed ? '#B8AE9E' : tile.border,
+                    },
+                  ]}
+                >
+                  <Text style={[styles.tileText, isUsed && { color: '#9E9484' }]}>
+                    {tile.char}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
           {/* أزرار المساعدة السفلية */}
           <View style={styles.actionButtonsRow}>
             <TouchableOpacity style={styles.actionBtn} onPress={handleRevealLetter}>
-              <Text style={styles.btnIcon}>💡</Text>
-              <Text style={styles.btnLabel}>كشف حرف</Text>
-              <Text style={styles.btnCost}>(50 🪙)</Text>
+              <Text style={styles.btnLabel}>كشف حرف (50 🪙)</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.actionBtn} onPress={handleSkipLevel}>
-              <Text style={styles.btnIcon}>🎬</Text>
               <Text style={styles.btnLabel}>تخطي السؤال</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.actionBtn} onPress={handleDailyChallenge}>
-              <Text style={styles.btnIcon}>🎁</Text>
               <Text style={styles.btnLabel}>تحدي اليوم</Text>
             </TouchableOpacity>
           </View>
@@ -368,11 +320,6 @@ export default function App() {
           <View style={styles.bottomAdPlaceholder}>
             <Text style={styles.adPlaceholderText}>إعلان بانر AdMob</Text>
           </View>
-        </View>
-
-        {/* الزخرفة الجانبية اليمنى */}
-        <View style={styles.rightBorderDecor}>
-          <MoroccanZelligeBorder />
         </View>
 
         {/* نافذة الإعلانات */}
@@ -418,7 +365,7 @@ export default function App() {
             </View>
           </View>
         </Modal>
-      </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -428,70 +375,34 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5EBD5',
   },
-  appContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    backgroundColor: '#F5EBD5',
-  },
-  leftBorderDecor: {
-    width: 22,
-    height: '100%',
-    backgroundColor: '#FAF1DD',
-    borderRightWidth: 1.5,
-    borderRightColor: '#DCC395',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  rightBorderDecor: {
-    width: 22,
-    height: '100%',
-    backgroundColor: '#FAF1DD',
-    borderLeftWidth: 1.5,
-    borderLeftColor: '#DCC395',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  zelligeBorder: {
+  bgImage: {
     flex: 1,
     width: '100%',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingVertical: 10,
+    height: '100%',
   },
-  tileDot: {
-    width: 11,
-    height: 11,
-    borderRadius: 2,
-    transform: [{ rotate: '45deg' }],
-    marginVertical: 4,
-    borderWidth: 0.8,
-    borderColor: '#FFF',
-  },
-  mainCanvas: {
+  contentOverlay: {
     flex: 1,
-    paddingHorizontal: 10,
-    paddingTop: 8,
-    paddingBottom: 6,
+    paddingHorizontal: 28,
+    paddingTop: 12,
+    paddingBottom: 10,
     justifyContent: 'space-between',
   },
   topStatsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 2,
-    marginBottom: 6,
+    marginTop: 4,
   },
   levelBadge: {
     backgroundColor: '#FAF3E3',
     borderWidth: 1.5,
     borderColor: '#C59F59',
-    borderRadius: 15,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    elevation: 2,
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
   },
   levelBadgeText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: 'bold',
     color: '#3B2818',
   },
@@ -501,123 +412,98 @@ const styles = StyleSheet.create({
     backgroundColor: '#FAF3E3',
     borderWidth: 1.5,
     borderColor: '#C59F59',
-    borderRadius: 15,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    gap: 4,
-    elevation: 2,
+    borderRadius: 14,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    gap: 3,
   },
   statIcon: {
-    fontSize: 13,
+    fontSize: 12,
   },
   statNumber: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: 'bold',
     color: '#3B2818',
   },
   gearButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: '#FAF3E3',
     borderWidth: 1.5,
     borderColor: '#C59F59',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 2,
   },
   gearText: {
-    fontSize: 14,
+    fontSize: 13,
   },
   headerContainer: {
     alignItems: 'center',
-    marginBottom: 6,
-  },
-  titleWrapper: {
-    alignItems: 'center',
+    marginTop: 4,
   },
   titleKalimat: {
-    fontSize: 34,
+    fontSize: 32,
     fontWeight: '900',
     color: '#E5A93B',
     textShadowColor: '#5C3B09',
     textShadowOffset: { width: 1.5, height: 1.5 },
     textShadowRadius: 1,
-    lineHeight: 38,
+    lineHeight: 36,
   },
   titleMaghribiya: {
-    fontSize: 36,
+    fontSize: 34,
     fontWeight: '900',
     color: '#1E6B54',
     textShadowColor: '#0E382B',
     textShadowOffset: { width: 1.5, height: 1.5 },
     textShadowRadius: 1,
-    lineHeight: 40,
-    marginTop: -2,
+    lineHeight: 38,
   },
   ribbonWrapper: {
     backgroundColor: '#FFFDF8',
     borderWidth: 1.5,
     borderColor: '#C9B38C',
-    borderRadius: 16,
-    paddingHorizontal: 18,
-    paddingVertical: 3,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 2,
     marginTop: 4,
-    elevation: 1,
   },
   ribbonText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: 'bold',
     color: '#3B2818',
   },
   riddleCard: {
-    backgroundColor: '#FAF3E6',
-    borderWidth: 2,
-    borderColor: '#D6BF96',
-    borderRadius: 18,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    alignItems: 'center',
-    elevation: 2,
-    marginBottom: 6,
-  },
-  archDecorTop: {
-    width: '100%',
-    height: 8,
-    borderBottomWidth: 1.5,
-    borderBottomColor: '#D6BF96',
-    marginBottom: 6,
-  },
-  illustrationBox: {
-    backgroundColor: '#F3E5CE',
+    backgroundColor: 'rgba(250, 243, 230, 0.85)',
     borderWidth: 1.5,
     borderColor: '#D6BF96',
-    borderRadius: 22,
-    paddingHorizontal: 14,
-    paddingVertical: 4,
-    marginBottom: 8,
+    borderRadius: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    alignItems: 'center',
   },
   illustrationEmoji: {
-    fontSize: 26,
+    fontSize: 24,
+    marginBottom: 4,
   },
   questionText: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#2B1B10',
     textAlign: 'center',
-    lineHeight: 25,
+    lineHeight: 23,
   },
   answerSlotsRow: {
     flexDirection: 'row-reverse',
     justifyContent: 'center',
     gap: 6,
-    marginBottom: 8,
   },
   slotBox: {
-    width: 44,
-    height: 46,
+    width: 42,
+    height: 44,
     borderRadius: 10,
-    backgroundColor: '#F3E7D3',
+    backgroundColor: 'rgba(243, 231, 211, 0.9)',
     borderWidth: 2,
     borderColor: '#C5AD84',
     alignItems: 'center',
@@ -628,59 +514,44 @@ const styles = StyleSheet.create({
     borderColor: '#8E6B38',
   },
   slotLetter: {
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: 'bold',
     color: '#2B1B10',
-  },
-  keyboardContainer: {
-    backgroundColor: '#EFE3CE',
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: '#C9B28B',
-    padding: 8,
-    marginBottom: 8,
   },
   keyboardGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 8,
+    rowGap: 7,
   },
   tileButton: {
     width: '15.2%',
     aspectRatio: 1,
     borderRadius: 8,
-    borderBottomWidth: 4,
+    borderBottomWidth: 3.5,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 2,
   },
   tileText: {
     color: '#FFFFFF',
-    fontSize: 19,
+    fontSize: 18,
     fontWeight: 'bold',
   },
   actionButtonsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 6,
-    marginBottom: 6,
   },
   actionBtn: {
     flex: 1,
-    backgroundColor: '#FFFDF8',
+    backgroundColor: 'rgba(255, 253, 248, 0.92)',
     borderWidth: 1.5,
     borderColor: '#C9B28B',
     borderBottomWidth: 3,
-    borderRadius: 12,
-    paddingVertical: 6,
+    borderRadius: 10,
+    paddingVertical: 7,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 1,
-  },
-  btnIcon: {
-    fontSize: 16,
-    marginBottom: 2,
   },
   btnLabel: {
     fontSize: 10,
@@ -688,14 +559,9 @@ const styles = StyleSheet.create({
     color: '#2B1B10',
     textAlign: 'center',
   },
-  btnCost: {
-    fontSize: 9,
-    fontWeight: 'bold',
-    color: '#7A541D',
-  },
   bottomAdPlaceholder: {
-    height: 38,
-    backgroundColor: '#FFFDF8',
+    height: 36,
+    backgroundColor: 'rgba(255, 253, 248, 0.9)',
     borderWidth: 1,
     borderColor: '#C9B28B',
     borderRadius: 6,
