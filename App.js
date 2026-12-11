@@ -11,7 +11,8 @@ import {
   ImageBackground,
 } from 'react-native';
 
-const BG_IMAGE = require('./1796955044594.jpg');
+const BG_IMAGE = { uri: 'https://raw.githubusercontent.com/abdelghanielbaraka05-stack/kalimat-maghribiya/main/1796955044594.jpg' };
+
 
 const ADMOB_CONFIG = {
   bannerId: 'ca-app-pub-3940256099942544/6300978111',
